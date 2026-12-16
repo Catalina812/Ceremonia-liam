@@ -102,21 +102,23 @@ function setupScratchLayer() {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#6b4a12";
+  // Tamaño base del texto: la tarjeta es horizontal, se usa la altura como referencia.
+  const s = Math.min(w, h * 0.75);
 
-  ctx.font = `400 ${Math.round(w * 0.11)}px "Great Vibes", cursive`;
+  ctx.font = `400 ${Math.round(s * 0.11)}px "Great Vibes", cursive`;
   ctx.fillText("Una bendición", w / 2, h * 0.2);
   ctx.fillText("especial", w / 2, h * 0.28);
 
-  ctx.font = `${Math.round(w * 0.12)}px serif`;
+  ctx.font = `${Math.round(s * 0.12)}px serif`;
   ctx.fillText("✦", w / 2, h * 0.42);
 
-  ctx.font = `700 ${Math.round(w * 0.042)}px Montserrat, sans-serif`;
+  ctx.font = `700 ${Math.round(s * 0.042)}px Montserrat, sans-serif`;
   ctx.fillText("R A S P A   A Q U Í", w / 2, h * 0.54);
 
-  ctx.font = `500 ${Math.round(w * 0.034)}px Montserrat, sans-serif`;
+  ctx.font = `500 ${Math.round(s * 0.034)}px Montserrat, sans-serif`;
   ctx.fillText("y descubre todos los detalles", w / 2, h * 0.6);
 
-  ctx.font = `400 ${Math.round(w * 0.07)}px "Great Vibes", cursive`;
+  ctx.font = `400 ${Math.round(s * 0.07)}px "Great Vibes", cursive`;
   ctx.fillText("Con cariño, te esperamos ♡", w / 2, h * 0.86);
 
   resetState();
@@ -202,14 +204,14 @@ function revealInvitation() {
   lastPoint = null;
   progressBar.style.width = "100%";
   card.classList.add("revealed"); // la capa dorada se desvanece (sin voltear la tarjeta)
-  hint.textContent = "💙 ¡Sorpresa! Te esperamos en el bautizo de Aarón y Liam";
+  hint.textContent = "💙 ¡Sorpresa! Te esperamos en el bautizo de Liam";
   instruction.textContent = "¡Aquí está tu invitación!";
   revealAllButton.classList.add("hidden");
   launchConfetti();
 }
 
 function launchConfetti() {
-  const colors = ["#f2c75c", "#ffe08a", "#8fd0dd", "#5fb3c4", "#ffffff"];
+  const colors = ["#a8182c", "#d9b25f", "#3f7a52", "#e8a3a3", "#6fa3b8"];
   confetti.innerHTML = "";
   for (let i = 0; i < 40; i++) {
     const piece = document.createElement("i");
